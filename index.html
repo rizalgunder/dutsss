@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>DutssRunning — Sepatu Running Terbaik</title>
+<meta name="description" content="DutssRunning — toko sepatu running online. Road, trail, dan racing shoes untuk setiap gaya lari." />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="data:,">
+<!-- Google Analytics (dummy placeholder untuk keperluan tugas)
+     Ganti G-XXXXXXX dengan Measurement ID asli sebelum deploy produksi,
+     lalu hapus tanda komentar ini untuk mengaktifkan tracking.
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXX');
+</script>
+-->
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="#" class="logo" onclick="showView('shop');scrollTo(0,0)"><span class="pin"></span>DutssRunning</a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#" onclick="showView('shop');scrollTo(0,0);closeNav()" data-i18n="nav_home">Home</a>
+      <a href="#produk" onclick="showView('shop');closeNav()" data-i18n="nav_produk">Produk</a>
+      <a href="#produk" onclick="showView('shop');closeNav()" data-i18n="nav_kategori">Kategori</a>
+      <a href="#" onclick="showView('about');closeNav()" data-i18n="nav_about">Tentang Kami</a>
+      <a href="#" onclick="showView('track');closeNav()" data-i18n="nav_track">Lacak Pesanan</a>
+      <a href="admin.html" data-i18n="nav_admin">Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-toggle" onclick="toggleLang()" id="langBtn" title="Ganti Bahasa">🌐 <span id="langLabel">ID</span></button>
+      <button class="cart-btn" onclick="openCart()" aria-label="Keranjang">🛒<span class="cart-count" id="cartCount">0</span></button>
+      <button class="burger" onclick="toggleNav()" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SHOP VIEW ============ -->
+<div id="view-shop">
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-eyebrow">Bandung • Est. 2026</span>
+        <h1 data-i18n="hero_title">Setiap Langkah, Setiap Jarak.</h1>
+        <p data-i18n="hero_sub">Temukan sepatu running terbaik untuk gaya larimu — dari easy run santai sampai race day kencang.</p>
+        <a href="#produk" class="btn btn-primary" data-i18n="hero_cta">Belanja Sekarang</a>
+      </div>
+      <div class="hero-visual">
+        <span class="bib-number-tag mono">No. 001</span>
+        <img id="heroImg" src="" alt="Sepatu Running Unggulan" style="border-radius:14px;aspect-ratio:4/3;object-fit:cover;" onerror="imgFallback(this)" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="produk">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Katalog</span>
+        <h2 data-i18n="section_produk">Produk Unggulan</h2>
+      </div>
+    </div>
+
+    <div class="filters">
+      <input type="search" id="searchInput" data-i18n-placeholder="search_placeholder" placeholder="Cari sepatu…" oninput="renderProducts()" />
+      <div class="chip-group" id="categoryChips">
+        <button class="chip active" data-cat="all" onclick="selectCategory('all')" data-i18n="filter_all">Semua Kategori</button>
+        <button class="chip" data-cat="road" onclick="selectCategory('road')" data-i18n="filter_road">Road</button>
+        <button class="chip" data-cat="trail" onclick="selectCategory('trail')" data-i18n="filter_trail">Trail</button>
+        <button class="chip" data-cat="racing" onclick="selectCategory('racing')" data-i18n="filter_racing">Racing</button>
+      </div>
+      <select id="sortSelect" onchange="renderProducts()">
+        <option value="default" data-i18n="sort_default">Rekomendasi</option>
+        <option value="price_low" data-i18n="sort_price_low">Harga Terendah</option>
+        <option value="price_high" data-i18n="sort_price_high">Harga Tertinggi</option>
+      </select>
+    </div>
+
+    <div class="produk-grid" id="produkGrid">
+      <div class="produk-card" data-id="p1" data-sku="DR-001" data-name="Nike Vomero 18"
+           data-category="road" data-price="750000" data-stock="12" data-badge="new"
+           data-desc-id="Bantalan tebal untuk lari jarak jauh yang nyaman setiap langkah." data-desc-en="Plush cushioning built for long, comfortable daily miles.">
+        <span class="pin-dot left"></span><span class="pin-dot right"></span>
+        <div class="img-wrap" onclick="openDetail('p1')">
+          <img src="images/adizero.jpeg" alt="Adidas AdiZero" onerror="imgFallback(this)" />
+          <span class="sku-tag">DR-001</span>
+          <span class="badge new">Baru</span>
+        </div>
+        <div class="perforation"></div>
+        <div class="info">
+          <div class="kategori-label">Road</div>
+          <div class="nama" onclick="openDetail('p1')">Nike Vomero 18</div>
+          <div class="harga">Rp 750.000</div>
+          <div class="stock-line">Stok: 12</div>
+          <button class="add-cart" onclick="openDetail('p1')">Tambah ke Keranjang</button>
+        </div>
+      </div>
+      <div class="produk-card" data-id="p2" data-sku="DR-002" data-name="Saganext Polar Pro"
+           data-category="trail" data-price="250000" data-stock="20" data-badge=""
+           data-desc-id="Grip agresif dan ringan, cocok untuk trek tanah maupun aspal kasar." data-desc-en="Light and grippy, built for dirt trails and rough asphalt alike.">
+        <span class="pin-dot left"></span><span class="pin-dot right"></span>
+        <div class="img-wrap" onclick="openDetail('p2')">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Altra_trail_running_shoe,_Lone_Peak,_side_view.jpg?width=800" alt="Saganext Polar Pro" onerror="imgFallback(this)" />
+          <span class="sku-tag">DR-002</span>
+          
+        </div>
+        <div class="perforation"></div>
+        <div class="info">
+          <div class="kategori-label">Trail</div>
+          <div class="nama" onclick="openDetail('p2')">Saganext Polar Pro</div>
+          <div class="harga">Rp 250.000</div>
+          <div class="stock-line">Stok: 20</div>
+          <button class="add-cart" onclick="openDetail('p2')">Tambah ke Keranjang</button>
+        </div>
+      </div>
+      <div class="produk-card" data-id="p3" data-sku="DR-003" data-name="Asics Nova Blast 2.0"
+           data-category="road" data-price="620000" data-stock="8" data-badge="sale"
+           data-desc-id="Pantulan energik dari midsole FF Blast+ untuk lari harian." data-desc-en="Energetic FF Blast+ midsole rebound for everyday training.">
+        <span class="pin-dot left"></span><span class="pin-dot right"></span>
+        <div class="img-wrap" onclick="openDetail('p3')">
+          <img src="images/yee.jpeg" alt="Asics Nova Blast 2.0" onerror="imgFallback(this)" />
+          <span class="sku-tag">DR-003</span>
+          <span class="badge sale">Diskon</span>
+        </div>
+        <div class="perforation"></div>
+        <div class="info">
+          <div class="kategori-label">Road</div>
+          <div class="nama" onclick="openDetail('p3')">Asics Nova Blast 2.0</div>
+          <div class="harga">Rp 620.000</div>
+          <div class="stock-line">Stok: 8</div>
+          <button class="add-cart" onclick="openDetail('p3')">Tambah ke Keranjang</button>
+        </div>
+      </div>
+      <div class="produk-card" data-id="p4" data-sku="DR-004" data-name="910 Kazaki 2"
+           data-category="racing" data-price="560000" data-stock="15" data-badge=""
+           data-desc-id="Ringan dan responsif, dirancang untuk race day tempo tinggi." data-desc-en="Light and snappy — built for high-tempo race day efforts.">
+        <span class="pin-dot left"></span><span class="pin-dot right"></span>
+        <div class="img-wrap" onclick="openDetail('p4')">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nike_Free%2B_3_running_shoe.jpg?width=800" alt="910 Kazaki 2" onerror="imgFallback(this)" />
+          <span class="sku-tag">DR-004</span>
+          
+        </div>
+        <div class="perforation"></div>
+        <div class="info">
+          <div class="kategori-label">Racing</div>
+          <div class="nama" onclick="openDetail('p4')">910 Kazaki 2</div>
+          <div class="harga">Rp 560.000</div>
+          <div class="stock-line">Stok: 15</div>
+          <button class="add-cart" onclick="openDetail('p4')">Tambah ke Keranjang</button>
+        </div>
+      </div>
+      <div class="produk-card" data-id="p5" data-sku="DR-005" data-name="Adizero Boston 12"
+           data-category="racing" data-price="680000" data-stock="10" data-badge=""
+           data-desc-id="Sepatu tempo serbaguna dengan plat energi untuk speedwork." data-desc-en="Versatile tempo trainer with an energy plate for speedwork.">
+        <span class="pin-dot left"></span><span class="pin-dot right"></span>
+        <div class="img-wrap" onclick="openDetail('p5')">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Adidas_Adizero_Boston_12_Taipei_Marathon_Collaboration_Edition.jpeg?width=800" alt="Adizero Boston 12" onerror="imgFallback(this)" />
+          <span class="sku-tag">DR-005</span>
+          
+        </div>
+        <div class="perforation"></div>
+        <div class="info">
+          <div class="kategori-label">Racing</div>
+          <div class="nama" onclick="openDetail('p5')">Adizero Boston 12</div>
+          <div class="harga">Rp 680.000</div>
+          <div class="stock-line">Stok: 10</div>
+          <button class="add-cart" onclick="openDetail('p5')">Tambah ke Keranjang</button>
+        </div>
+      </div>
+      <div class="produk-card" data-id="p6" data-sku="DR-006" data-name="Hoka Clifton 10"
+           data-category="road" data-price="590000" data-stock="18" data-badge=""
+           data-desc-id="Bantalan maksimal super ringan untuk lari santai jarak jauh." data-desc-en="Ultra-light max cushioning for easy, long-distance running.">
+        <span class="pin-dot left"></span><span class="pin-dot right"></span>
+        <div class="img-wrap" onclick="openDetail('p6')">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Altra_trail_running_shoe,_Lone_Peak,_top_view.jpg?width=800" alt="Hoka Clifton 10" onerror="imgFallback(this)" />
+          <span class="sku-tag">DR-006</span>
+          
+        </div>
+        <div class="perforation"></div>
+        <div class="info">
+          <div class="kategori-label">Road</div>
+          <div class="nama" onclick="openDetail('p6')">Hoka Clifton 10</div>
+          <div class="harga">Rp 590.000</div>
+          <div class="stock-line">Stok: 18</div>
+          <button class="add-cart" onclick="openDetail('p6')">Tambah ke Keranjang</button>
+        </div>
+      </div>
+      <div class="produk-card" data-id="p7" data-sku="DR-007" data-name="Brooks Cascadia 19"
+           data-category="trail" data-price="640000" data-stock="7" data-badge=""
+           data-desc-id="Perlindungan rockplate dan traksi kuat untuk trail teknikal." data-desc-en="Rock-plate protection and strong traction for technical trails.">
+        <span class="pin-dot left"></span><span class="pin-dot right"></span>
+        <div class="img-wrap" onclick="openDetail('p7')">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Athletic_Running_Shoes.png?width=800" alt="Brooks Cascadia 19" onerror="imgFallback(this)" />
+          <span class="sku-tag">DR-007</span>
+          
+        </div>
+        <div class="perforation"></div>
+        <div class="info">
+          <div class="kategori-label">Trail</div>
+          <div class="nama" onclick="openDetail('p7')">Brooks Cascadia 19</div>
+          <div class="harga">Rp 640.000</div>
+          <div class="stock-line">Stok: 7</div>
+          <button class="add-cart" onclick="openDetail('p7')">Tambah ke Keranjang</button>
+        </div>
+      </div>
+      <div class="produk-card" data-id="p8" data-sku="DR-008" data-name="New Balance SC Elite v4"
+           data-category="racing" data-price="720000" data-stock="5" data-badge="new"
+           data-desc-id="Sepatu carbon plate untuk kejar personal best di race besar." data-desc-en="Carbon-plated racer for chasing a new personal best.">
+        <span class="pin-dot left"></span><span class="pin-dot right"></span>
+        <div class="img-wrap" onclick="openDetail('p8')">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Various_brands_of_waterproof_running_shoes_made_with_Gore-Tex,_exhibited_at_local_shoe_store.jpg?width=800" alt="New Balance SC Elite v4" onerror="imgFallback(this)" />
+          <span class="sku-tag">DR-008</span>
+          <span class="badge new">Baru</span>
+        </div>
+        <div class="perforation"></div>
+        <div class="info">
+          <div class="kategori-label">Racing</div>
+          <div class="nama" onclick="openDetail('p8')">New Balance SC Elite v4</div>
+          <div class="harga">Rp 720.000</div>
+          <div class="stock-line">Stok: 5</div>
+          <button class="add-cart" onclick="openDetail('p8')">Tambah ke Keranjang</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ ABOUT VIEW ============ -->
+<div id="view-about" style="display:none;">
+  <section class="about-hero">
+    <div class="container">
+      <span class="hero-eyebrow" data-i18n="about_eyebrow">Cerita Kami</span>
+      <h1 style="font-size:clamp(28px,4vw,44px);" data-i18n="about_title">Dibangun oleh Pelari, untuk Pelari</h1>
+      <p data-i18n="about_lead">DutssRunning lahir di Bandung...</p>
+    </div>
+  </section>
+  <section class="section container">
+    <div class="about-grid">
+      <div>
+        <span class="section-eyebrow">Misi</span>
+        <h2 style="margin:8px 0 14px;" data-i18n="about_mission_title">Misi Kami</h2>
+        <p style="color:var(--steel);font-size:15px;" data-i18n="about_mission_text">Membuat sepatu running berkualitas mudah diakses...</p>
+      </div>
+      <img id="aboutImg" src="" alt="DutssRunning" onerror="imgFallback(this)" />
+    </div>
+
+    <div class="section-head"><h2 data-i18n="about_values_title">Kenapa Pilih Kami</h2></div>
+    <div class="value-grid">
+      <div class="value-card"><h4 data-i18n="value1_title">Kurasi Ahli</h4><p data-i18n="value1_text">Setiap sepatu dipilih berdasarkan riset performa...</p></div>
+      <div class="value-card"><h4 data-i18n="value2_title">Garansi Keaslian</h4><p data-i18n="value2_text">100% produk original dengan garansi resmi...</p></div>
+      <div class="value-card"><h4 data-i18n="value3_title">Konsultasi Ukuran Gratis</h4><p data-i18n="value3_text">Bingung pilih ukuran? Tim kami siap bantu...</p></div>
+    </div>
+
+    <div class="about-contact-box">
+      <h3 style="font-size:20px;margin-bottom:10px;" data-i18n="about_contact_title">Hubungi Kami</h3>
+      <p data-i18n="footer_alamat">Jl. Raya Laswi No. 820, Kab. Bandung, Jawa Barat</p>
+      <p>Email: naufalrizaloval@gmail.com | Telp: 0838-2128-4553</p>
+      <p><a href="https://www.instagram.com/dutssrunning_offical?igsh=NzM5NTQ0cGh4b2Fr" target="_blank" rel="noopener" style="color:var(--bib-dark);font-weight:700;">Instagram @dutssrunning_offical</a></p>
+      <a href="#produk" class="btn btn-primary" style="margin-top:16px;" onclick="showView('shop')" data-i18n="about_cta">Mulai Belanja</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ CHECKOUT VIEW ============ -->
+<div id="view-checkout" style="display:none;">
+  <section class="section container">
+    <div class="section-head"><div><span class="section-eyebrow mono">Bib No. 002</span><h2 data-i18n="checkout_title">Checkout</h2></div></div>
+    <div class="checkout-grid">
+      <div>
+        <div class="panel">
+          <h3 style="margin-bottom:16px;" data-i18n="checkout_data_diri">Data Penerima</h3>
+          <div class="form-row"><label data-i18n="label_nama">Nama Lengkap</label><input type="text" id="custName" required /></div>
+          <div class="form-row"><label data-i18n="label_hp">No. HP / WhatsApp</label><input type="tel" id="custPhone" required placeholder="08xxxxxxxxxx"/></div>
+          <div class="form-row"><label data-i18n="label_kota">Kota</label><input type="text" id="custCity" required /></div>
+          <div class="form-row"><label data-i18n="label_alamat">Alamat Pengiriman</label><textarea id="custAddress" required></textarea></div>
+        </div>
+        <div class="panel">
+          <h3 style="margin-bottom:16px;" data-i18n="checkout_payment">Metode Pembayaran</h3>
+          <div class="pay-methods" id="payMethods">
+            <button class="pay-method active" data-method="bank" onclick="selectPayment('bank')"><span class="pay-icon">🏦</span><span data-i18n="pay_bank">Transfer Bank</span></button>
+            <button class="pay-method" data-method="dana" onclick="selectPayment('dana')"><span class="pay-icon">💙</span><span data-i18n="pay_dana">DANA</span></button>
+            <button class="pay-method" data-method="ovo" onclick="selectPayment('ovo')"><span class="pay-icon">💜</span><span data-i18n="pay_ovo">OVO</span></button>
+            <button class="pay-method" data-method="gopay" onclick="selectPayment('gopay')"><span class="pay-icon">💚</span><span data-i18n="pay_gopay">GoPay</span></button>
+            <button class="pay-method" data-method="paypal" onclick="selectPayment('paypal')"><span class="pay-icon">🅿️</span><span data-i18n="pay_paypal">PayPal</span></button>
+          </div>
+          <div id="payDetailArea"></div>
+        </div>
+      </div>
+      <div class="panel" style="position:sticky; top:88px;">
+        <h3 style="margin-bottom:14px;" data-i18n="order_summary">Ringkasan Pesanan</h3>
+        <div id="checkoutMiniCart"></div>
+        <div class="summary-line"><span data-i18n="cart_subtotal">Subtotal</span><span class="mono" id="ckSubtotal">Rp 0</span></div>
+        <div class="summary-line"><span data-i18n="shipping_fee">Ongkos Kirim</span><span class="mono" id="ckShipping">Rp 0</span></div>
+        <div class="summary-line total"><span data-i18n="total">Total</span><span id="ckTotal">Rp 0</span></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:10px;" onclick="placeOrder()" data-i18n="place_order">Bayar &amp; Buat Pesanan</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SUCCESS VIEW ============ -->
+<div id="view-success" style="display:none;">
+  <section class="section container" style="max-width:560px;">
+    <div class="panel success-box">
+      <div class="success-icon">✓</div>
+      <h3 data-i18n="order_success_title">Pesanan Berhasil Dibuat!</h3>
+      <p style="color:var(--steel);margin-top:8px;" data-i18n="order_success_sub">Simpan kode pesanan ini untuk melacak status pengiriman.</p>
+      <div class="order-code-box mono" id="successCode">DR0000-0000</div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+        <button class="btn btn-outline" style="color:var(--ink);border-color:var(--chalk-dim);" onclick="showView('shop');scrollTo(0,0)" data-i18n="back_home">Kembali Belanja</button>
+        <button class="btn btn-primary" onclick="goTrackFromSuccess()" data-i18n="track_this">Lacak Pesanan Ini</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ TRACK VIEW ============ -->
+<div id="view-track" style="display:none;">
+  <section class="section container" style="max-width:560px;">
+    <div class="section-head"><div><span class="section-eyebrow mono">Bib No. 003</span><h2 data-i18n="track_title">Lacak Pesanan</h2></div></div>
+    <div class="panel">
+      <p style="color:var(--steel);font-size:14px;margin-bottom:18px;" data-i18n="track_sub">Masukkan kode pesanan dan nomor HP yang kamu gunakan saat checkout.</p>
+      <div class="form-row"><label data-i18n="order_code">Kode Pesanan</label><input type="text" id="trackCode" placeholder="DR250714-1234" /></div>
+      <div class="form-row"><label data-i18n="label_hp">No. HP / WhatsApp</label><input type="tel" id="trackPhone" placeholder="08xxxxxxxxxx" /></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="trackOrder()" data-i18n="track_btn">Cek Status</button>
+      <div id="trackResult" style="margin-top:24px;"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PRODUCT DETAIL MODAL ============ -->
+<div class="overlay" id="detailOverlay" onclick="closeDetailOnOverlay(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeDetail()">✕</button>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="cart-drawer-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3 data-i18n="cart_title">Keranjang Belanja</h3>
+    <button class="modal-close" style="position:static;" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItemsWrap"></div>
+  <div class="cart-footer">
+    <div class="cart-subtotal-row"><span data-i18n="cart_subtotal">Subtotal</span><span id="cartSubtotal">Rp 0</span></div>
+    <button class="btn btn-primary" onclick="goCheckout()" data-i18n="cart_checkout">Checkout</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="dot"></span><span id="toastMsg"></span></div>
+
+<footer class="site-footer" id="keranjang">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:var(--chalk);margin-bottom:10px;"><span class="pin"></span>DutssRunning</div>
+        <p data-i18n="footer_alamat">Jl. Raya Laswi No. 820, Kab. Bandung, Jawa Barat</p>
+        <p>Email: naufalrizaloval@gmail.com | Telp: 0838-2128-4553</p>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <a href="#" onclick="showView('shop');scrollTo(0,0)" data-i18n="nav_home">Home</a>
+        <a href="#produk" onclick="showView('shop')" data-i18n="nav_produk">Produk</a>
+        <a href="#" onclick="showView('track')" data-i18n="nav_track">Lacak Pesanan</a>
+      </div>
+      <div>
+        <h4>Social</h4>
+        <a href="https://www.instagram.com/dutssrunning_offical?igsh=NzM5NTQ0cGh4b2Fr" target="_blank" rel="noopener">Instagram</a>
+        <a href="admin.html" data-i18n="nav_admin">Admin</a>
+      </div>
+    </div>
+    <div class="lane-divider"></div>
+    <div class="footer-bottom">&copy; 2026 DutssRunning. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="js/store.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>

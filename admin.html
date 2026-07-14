@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — DutssRunning</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="data:,">
+</head>
+<body class="admin-body">
+
+<!-- ============ LOGIN ============ -->
+<div class="admin-login-wrap" id="loginWrap">
+  <div class="admin-login-card">
+    <div class="logo"><span class="pin"></span>DutssRunning</div>
+    <p class="hint">Panel Admin — kelola stok &amp; pesanan.</p>
+    <div class="form-row" style="text-align:left;">
+      <label>Password Admin</label>
+      <input type="password" id="adminPass" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')adminLogin()"/>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="adminLogin()">Masuk</button>
+    <p class="hint" style="margin-top:16px;">Demo password: <b class="mono">admin123</b></p>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div class="admin-shell" id="adminShell" style="display:none;">
+  <aside class="admin-sidebar">
+    <div class="logo"><span class="pin"></span>DutssRunning</div>
+    <button class="tab-btn active" data-tab="dashboard" onclick="showTab('dashboard')">📊 Dashboard</button>
+    <button class="tab-btn" data-tab="produk" onclick="showTab('produk')">👟 Kelola Stok</button>
+    <button class="tab-btn" data-tab="pesanan" onclick="showTab('pesanan')">📦 Kelola Pesanan</button>
+    <a href="index.html" class="tab-btn" style="display:block;">🏠 Lihat Toko</a>
+    <button class="logout-btn" onclick="adminLogout()">← Keluar</button>
+  </aside>
+
+  <main class="admin-main">
+    <!-- Dashboard tab -->
+    <div class="tab-panel" id="tab-dashboard">
+      <div class="admin-topbar"><h2>Dashboard</h2></div>
+      <div class="stat-cards" id="statCards"></div>
+      <div class="admin-panel">
+        <h3 style="margin-bottom:14px;">Pesanan Terbaru</h3>
+        <table class="admin-table">
+          <thead><tr><th>Kode</th><th>Pelanggan</th><th>Total</th><th>Status</th><th>Tanggal</th></tr></thead>
+          <tbody id="recentOrdersBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Produk tab (kelola stok saja — data produk lain diatur lewat kode di index.html) -->
+    <div class="tab-panel" id="tab-produk" style="display:none;">
+      <div class="admin-topbar">
+        <h2>Kelola Stok</h2>
+      </div>
+      <p class="hint" style="margin:-6px 0 16px;">Nama, harga, kategori, deskripsi, dan foto produk diatur langsung lewat kode di <code>index.html</code>. Di sini admin hanya menyesuaikan jumlah stok.</p>
+      <div id="produkTabContent">
+        <div class="admin-panel">
+          <table class="admin-table">
+            <thead><tr><th>Foto</th><th>SKU</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr></thead>
+            <tbody id="productsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pesanan tab -->
+    <div class="tab-panel" id="tab-pesanan" style="display:none;">
+      <div class="admin-topbar"><h2>Kelola Pesanan</h2></div>
+      <div class="admin-panel">
+        <table class="admin-table">
+          <thead><tr><th>Kode</th><th>Pelanggan</th><th>Item</th><th>Total</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============ ORDER DETAIL MODAL ============ -->
+<div class="overlay" id="orderOverlay" onclick="if(event.target.id==='orderOverlay')closeOrderDetail()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeOrderDetail()">✕</button>
+    <div class="modal-body" id="orderDetailBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="dot"></span><span id="toastMsg"></span></div>
+
+<script src="js/store.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
